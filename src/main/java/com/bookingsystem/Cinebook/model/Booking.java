@@ -1,6 +1,8 @@
 package com.bookingsystem.Cinebook.model;
+
 import jakarta.persistence.*;
 import java.time.LocalDate;
+
 @Entity
 @Table(name = "bookings")
 public class Booking {
@@ -15,16 +17,13 @@ public class Booking {
 
     private String status;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @ManyToOne
-    @JoinColumn(name = "show_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "show_id", nullable = false)
     private Show show;
-
-
-
 
     public Long getId() {
         return id;
@@ -70,7 +69,7 @@ public class Booking {
         return show;
     }
 
-    public void setShow(Movie movie) {
-        this.show= show;
+    public void setShow(Show show) {
+        this.show = show;
     }
 }

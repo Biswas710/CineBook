@@ -1,19 +1,28 @@
 package com.bookingsystem.Cinebook.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 
 @Entity
+@Table(name = "users")
 public class User {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String name;
+
+    @Email(message = "Enter a valid email")
+    @Column(unique = true, nullable = false)
     private String email;
+
+    @Column(nullable = false)
     private String password;
+
+    @Column(nullable = false)
     private String role;
+
     public Long getId() {
         return id;
     }
@@ -53,7 +62,4 @@ public class User {
     public void setRole(String role) {
         this.role = role;
     }
-
-
-
 }

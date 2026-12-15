@@ -1,31 +1,48 @@
 package com.bookingsystem.Cinebook.controller;
 
+import com.bookingsystem.Cinebook.dto.UserRequestDto;
 import com.bookingsystem.Cinebook.model.User;
 import com.bookingsystem.Cinebook.service.UserService;
+import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
+import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/user")
+@CrossOrigin("*")
 public class UserController {
     @Autowired
     UserService userService;
+    Logger logger= LoggerFactory.getLogger(UserController.class);
     @PostMapping("/addUser")
-    ResponseEntity<String>addUser(@RequestBody User user){
+
+
+    String addUser(@Valid @RequestBody UserRequestDto user){
+
         userService.addUser(user);
-        return ResponseEntity.status(201).body("Created");
+        return "Created";
+    }
+    @GetMapping("/test")
+    String getIt(){
+        return "Hello Bishu Thapa";
     }
     @GetMapping("/getAllUsers")
     List<User>getAll(){
 
         return userService.getAll();
     }
+    @GetMapping("/byPageNo")
+    Page<User> getUserByPages(@RequestParam int pageNo,@RequestParam int size){
+        return userService.getUserByPage(pageNo,size);
+
+    }
     @GetMapping("/getById/{id}")
-    Optional<User> getAll(@PathVariable Long id){
+    User getAll(@PathVariable Long id){
         return userService.getById(id);
     }
     @DeleteMapping("/deleteById/{id}")

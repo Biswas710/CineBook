@@ -1,4 +1,5 @@
 package com.bookingsystem.Cinebook.service;
+import com.bookingsystem.Cinebook.exception.NotFoundException;
 import com.bookingsystem.Cinebook.model.Movie;
 import com.bookingsystem.Cinebook.repository.MovieRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +15,12 @@ public class MovieService {
          movieRepository.save(movie);
     }
     public Movie getMovies(Long id) {
-        return movieRepository.getById(id);
+        return movieRepository.findById(id)
+                .orElseThrow(() ->
+                        new NotFoundException(
+                                "Movie with id " + id + " not found"
+                        )
+                );
     }
     public List<Movie> getMoviesByGenre(String genre) {
         return movieRepository.getMoviesByGenre(genre);

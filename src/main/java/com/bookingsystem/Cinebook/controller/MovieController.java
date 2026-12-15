@@ -3,6 +3,7 @@ package com.bookingsystem.Cinebook.controller;
 import com.bookingsystem.Cinebook.model.Movie;
 import com.bookingsystem.Cinebook.service.MovieService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,10 +24,9 @@ public class MovieController {
 
     @GetMapping("/getMovies/{id}")
     ResponseEntity<Movie> getMovies(@PathVariable Long id) {
-        Movie movie= movieService.getMovies(id);
-        if (movie == null) {
-            return ResponseEntity.notFound().build();
-        }
+
+        Movie movie = movieService.getMovies(id);
+
         return ResponseEntity.ok(movie);
     }
 
@@ -50,4 +50,5 @@ public class MovieController {
         movieService.deleteMovie(id);
         return ResponseEntity.ok("Deleted");
     }
+
 }

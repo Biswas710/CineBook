@@ -5,27 +5,32 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+
+import jakarta.persistence.*;
+import java.time.LocalDate;
+import java.time.LocalTime;
+
 @Entity
 @Table(name = "shows")
 public class Show {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private LocalDate showDate;
 
+    @Column(nullable = false)
     private LocalTime showTime;
 
-    private String theatre;
-
-    private Integer totalSeats;
-
-    private Integer availableSeats;
-
-    @ManyToOne
-    @JoinColumn(name = "movie_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "movie_id", nullable = false)
     private Movie movie;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "screen_id", nullable = false)
+    private Screen screen;
 
     public Long getId() {
         return id;
@@ -51,30 +56,6 @@ public class Show {
         this.showTime = showTime;
     }
 
-    public String getTheatre() {
-        return theatre;
-    }
-
-    public void setTheatre(String theatre) {
-        this.theatre = theatre;
-    }
-
-    public Integer getTotalSeats() {
-        return totalSeats;
-    }
-
-    public void setTotalSeats(Integer totalSeats) {
-        this.totalSeats = totalSeats;
-    }
-
-    public Integer getAvailableSeats() {
-        return availableSeats;
-    }
-
-    public void setAvailableSeats(Integer availableSeats) {
-        this.availableSeats = availableSeats;
-    }
-
     public Movie getMovie() {
         return movie;
     }
@@ -83,4 +64,11 @@ public class Show {
         this.movie = movie;
     }
 
+    public Screen getScreen() {
+        return screen;
+    }
+
+    public void setScreen(Screen screen) {
+        this.screen = screen;
+    }
 }
