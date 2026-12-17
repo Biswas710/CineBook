@@ -1,41 +1,76 @@
+
 package com.bookingsystem.Cinebook.service;
 
-import com.bookingsystem.Cinebook.model.Booking;
-import com.bookingsystem.Cinebook.repository.BookingRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Service;
+import com.bookingsystem.Cinebook.model.*;
+import com.bookingsystem.Cinebook.repository.*;
 
-import java.util.List;
-import java.util.Optional;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.time.LocalDateTime;
 
 @Service
 public class BookingService {
-    @Autowired
-    BookingRepository bookingRepository;
 
-    public void book(Booking booking) {
-        bookingRepository.save(booking);
+    private final BookingRepository bookingRepository;
+    private final UserRepository userRepository;
+    private final ShowRepository showRepository;
+    private final ShowSeatRepository showSeatRepository;
 
+    public BookingService(
+            BookingRepository bookingRepository,
+            UserRepository userRepository,
+            ShowRepository showRepository,
+            ShowSeatRepository showSeatRepository) {
+
+        this.bookingRepository = bookingRepository;
+        this.userRepository = userRepository;
+        this.showRepository = showRepository;
+        this.showSeatRepository = showSeatRepository;
     }
 
-    public Optional<Booking> getBook(Long id) {
-        return bookingRepository.findById(id);
+    @Transactional
+    public Booking addBooking(
+            Long userId,
+            Long showId,
+            Long showSeatId) {
 
-    }
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "User not found"));
 
-    public List<Booking> getAllBook() {
-        return bookingRepository.findAll();
-    }
+        Show show = showRepository.findById(showId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Show not found"));
 
-    public List<Booking> getAllBookOfUser(Long id) {
-        return bookingRepository.findByUserId(id);
-    }
+        ShowSeat showSeat = showSeatRepository.findById(showSeatId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "ShowSeat not found"));
 
+        if (!showSeat.getShow().getId().equals(showId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Seat does not belong to this show");
+        }
 
-    public ResponseEntity<String> deleteBooking(Long id) {
-        bookingRepository.deleteById(id);
-        return ResponseEntity.ok("Deleted");
+        if (showSeat.getStatus() == SeatStatus.BOOKED) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Seat is already booked");
+        }
 
+        showSeat.setStatus(SeatStatus.BOOKED);
+        showSeatRepository.save(showSeat);
+
+        Booking booking = new Booking();
+        booking.setUser(user);
+        booking.setShow(show);
+        booking.setShowSeat(showSeat);
+        booking.setBookingDate(LocalDateTime.now());
+        booking.setStatus("CONFIRMED");
+
+        return bookingRepository.save(booking);
     }
 }

@@ -1,7 +1,8 @@
+
 package com.bookingsystem.Cinebook.model;
 
 import jakarta.persistence.*;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "bookings")
@@ -11,9 +12,7 @@ public class Booking {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private LocalDate bookingDate;
-
-    private Integer seats;
+    private LocalDateTime bookingDate;
 
     private String status;
 
@@ -25,6 +24,10 @@ public class Booking {
     @JoinColumn(name = "show_id", nullable = false)
     private Show show;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "show_seat_id", nullable = false)
+    private ShowSeat showSeat;
+
     public Long getId() {
         return id;
     }
@@ -33,20 +36,12 @@ public class Booking {
         this.id = id;
     }
 
-    public LocalDate getBookingDate() {
+    public LocalDateTime getBookingDate() {
         return bookingDate;
     }
 
-    public void setBookingDate(LocalDate bookingDate) {
+    public void setBookingDate(LocalDateTime bookingDate) {
         this.bookingDate = bookingDate;
-    }
-
-    public Integer getSeats() {
-        return seats;
-    }
-
-    public void setSeats(Integer seats) {
-        this.seats = seats;
     }
 
     public String getStatus() {
@@ -71,5 +66,13 @@ public class Booking {
 
     public void setShow(Show show) {
         this.show = show;
+    }
+
+    public ShowSeat getShowSeat() {
+        return showSeat;
+    }
+
+    public void setShowSeat(ShowSeat showSeat) {
+        this.showSeat = showSeat;
     }
 }

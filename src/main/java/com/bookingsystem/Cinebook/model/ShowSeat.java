@@ -1,7 +1,6 @@
 package com.bookingsystem.Cinebook.model;
 
 import jakarta.persistence.*;
-import java.time.Instant;
 
 @Entity
 @Table(
@@ -29,9 +28,7 @@ public class ShowSeat {
     @Enumerated(EnumType.STRING)
     private SeatStatus status;
 
-    private Long lockedBy;
 
-    private Instant lockedUntil;
 
     private Double price;
 
@@ -67,21 +64,7 @@ public class ShowSeat {
         this.status = status;
     }
 
-    public Long getLockedBy() {
-        return lockedBy;
-    }
 
-    public void setLockedBy(Long lockedBy) {
-        this.lockedBy = lockedBy;
-    }
-
-    public Instant getLockedUntil() {
-        return lockedUntil;
-    }
-
-    public void setLockedUntil(Instant lockedUntil) {
-        this.lockedUntil = lockedUntil;
-    }
 
     public Double getPrice() {
         return price;
