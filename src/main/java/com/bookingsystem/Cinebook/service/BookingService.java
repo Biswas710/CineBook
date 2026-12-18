@@ -45,7 +45,8 @@ public class BookingService {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Show not found"));
 
-        ShowSeat showSeat = showSeatRepository.findById(showSeatId)
+
+        ShowSeat showSeat = showSeatRepository.findByIdWithLock(showSeatId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "ShowSeat not found"));
 
@@ -62,7 +63,6 @@ public class BookingService {
         }
 
         showSeat.setStatus(SeatStatus.BOOKED);
-        showSeatRepository.save(showSeat);
 
         Booking booking = new Booking();
         booking.setUser(user);
