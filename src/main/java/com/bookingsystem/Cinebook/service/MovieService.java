@@ -1,8 +1,11 @@
 package com.bookingsystem.Cinebook.service;
+
 import com.bookingsystem.Cinebook.exception.NotFoundException;
 import com.bookingsystem.Cinebook.model.Movie;
 import com.bookingsystem.Cinebook.repository.MovieRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -25,7 +28,9 @@ public class MovieService {
     public List<Movie> getMoviesByGenre(String genre) {
         return movieRepository.getMoviesByGenre(genre);
     }
+    @Cacheable(value="movies")
     public List<Movie> getAllMovies() {
+        System.out.println("Called");
         return movieRepository.findAll();
     }
 
@@ -39,7 +44,7 @@ public class MovieService {
         return "Yes";
 
     }
-
+   @CacheEvict(value="movies",key="#id")
     public void deleteMovie(Long id) {
         movieRepository.deleteById(id);
 
