@@ -26,7 +26,6 @@ public class ScreenService {
         this.theatreRepository = theatreRepository;
     }
 
-    // Add screen
     public Screen addScreen(Long theatreId, Screen screen) {
 
         Theatre theatre = theatreRepository.findById(theatreId)

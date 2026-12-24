@@ -16,13 +16,11 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/user")
-@CrossOrigin("*")
+
 public class UserController {
 
     @Autowired
     UserService userService;
-
-    // Registration
     @PostMapping("/register")
     public UserResponse register(
             @Valid @RequestBody RegisterRequest request) {
